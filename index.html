@@ -26,7 +26,10 @@
   .menu-btn{background:none;border:0;padding:10px;margin-left:-10px;cursor:pointer;width:44px;height:44px}
   .menu-btn span{display:block;width:20px;height:1.5px;background:var(--ink);margin:5px 0}
   .logo{font-family:"Archivo",sans-serif;font-weight:800;font-size:26px;letter-spacing:.02em}
-  .right{display:flex;justify-content:flex-end;gap:22px;font-size:13px;letter-spacing:.06em}
+  .right{display:flex;justify-content:flex-end;gap:22px;font-size:13px;letter-spacing:.06em;white-space:nowrap}
+  .right a{position:relative}
+  .right a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  .right a:hover:after{transform:scaleX(1)}
   .right a{font-family:"Archivo",sans-serif;font-weight:500}
   nav.drawer{display:none;border-top:1px solid var(--line)}
   nav.drawer.open{display:block}
@@ -53,13 +56,19 @@
   .sec-head span{color:var(--sub);font-size:13px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
   .card{display:block;cursor:pointer}
-  .card .ph{background:var(--tile);aspect-ratio:1/1;overflow:hidden}
-  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .card .ph{background:var(--tile);aspect-ratio:1/1;overflow:hidden;position:relative}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .45s}
+  .card .ph img.alt{position:absolute;inset:0;opacity:0}
+  .card:hover .ph img.alt{opacity:1}
   .card:hover .ph img{transform:scale(1.03)}
-  .chips{display:flex;gap:6px;margin:14px 0 6px}
+  .card .cat{font-family:"Archivo",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin-top:16px}
+  .card .ko{font-size:13px;color:var(--sub);margin-top:1px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+  .card .row .chips{margin:0}
+  .chips{display:flex;gap:6px}
   .chip{width:11px;height:11px;border:1px solid #cfcfcb}
-  .card h3{margin:0;font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:700;font-size:15px}
-  .card .price{font-size:14px;margin-top:2px}
+  .card h3{margin:4px 0 0;font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:700;font-size:17px;line-height:1.35}
+  .card .price{font-size:15px;font-weight:500}
   .badges{display:flex;gap:5px;margin-top:8px}
   .badge{font-family:"Archivo",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2px 7px;border:1px solid var(--ink)}
   .badge.fill{background:var(--ink);color:#fff}
@@ -116,6 +125,9 @@
   .story .quote{font-size:19px;font-weight:500;margin:0 0 18px}
   .story p{color:#bdbdbd;font-weight:300;margin:0 0 12px}
   .story img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .story .stat{display:flex;gap:36px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+  .story .stat b{display:block;font-family:"Archivo",sans-serif;font-size:28px;color:#fff;line-height:1.1}
+  .story .stat span{font-size:12px;color:#9aa59e}
   .look{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
   .look img{width:100%;height:100%;object-fit:cover}
   .look .tall{grid-row:span 2}
@@ -126,7 +138,35 @@
   .value b{font-family:"Archivo",sans-serif;display:block;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
   .value p{margin:0;color:var(--sub);font-size:14px}
 
+  /* strip */
+  .strip{border-bottom:1px solid var(--line);overflow:hidden;padding:15px 0;background:var(--bg)}
+  .strip-track{display:flex;gap:28px;width:max-content;animation:marquee 38s linear infinite;font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.16em;white-space:nowrap}
+  .strip-track i{font-style:normal;color:var(--sub)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  /* feature */
+  .feature-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+  .feature-img{display:block;background:var(--tile);overflow:hidden;aspect-ratio:4/3}
+  .feature-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .feature-img:hover img{transform:scale(1.03)}
+  .eyebrow-s{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--sub);margin-bottom:16px}
+  .feature h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.02em;margin:0 0 24px}
+  .feature p{color:var(--sub);font-weight:300;max-width:420px;margin:0 0 22px;word-break:keep-all}
+  .opts{list-style:none;padding:0;margin:0 0 30px;display:flex;gap:18px;flex-wrap:wrap;font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em}
+  .opts li{display:flex;align-items:center;gap:8px}
+  .opts i{width:14px;height:14px;border:1px solid #cfcfcb;display:block}
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .grid .reveal:nth-child(2){transition-delay:.08s}
+  .grid .reveal:nth-child(3){transition-delay:.16s}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} .strip-track{animation:none} }
+  /* footer columns */
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  .foot-links{display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.04em}
+  .foot-info{line-height:1.9}
+  .foot-copy{border-top:1px solid rgba(255,255,255,.14);margin-top:30px;padding-top:18px;font-size:11.5px;color:#8f9a93}
   .lbl-s{display:none}
+  @media (max-width:1100px){ .right .hide-m{display:none} }
   @media (max-width:860px){ .right{gap:10px;font-size:11.5px;letter-spacing:0;white-space:nowrap} .bar .logo{font-size:22px} .lbl-l{display:none} .lbl-s{display:inline} }
   html:not(.is-xmas) .x{display:none!important}
   html.is-xmas .nx{display:none!important}
@@ -143,6 +183,11 @@
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
     .pd-grid,.story-grid{grid-template-columns:1fr;gap:28px}
     .look{grid-template-columns:1fr}
+    .feature-grid,.foot-grid{grid-template-columns:1fr;gap:28px}
+    .foot-links{align-items:flex-start}
+    .card h3{font-size:14.5px}
+    .card .ko{font-size:12px}
+    .card .row{flex-direction:column;align-items:flex-start;gap:6px}
     .look .tall{grid-row:auto}
     .values{grid-template-columns:1fr}
     .right .hide-m{display:none}
@@ -242,31 +287,49 @@
       <div class="hero-img"><img src="img/hero.jpg" alt="테이블 위의 팔봉산 미니 티슈케이스"><span class="hero-tag x">✦ WINTER IN PALBONGSAN</span></div>
     </div>
 
+    <div class="strip" aria-hidden="true"><div class="strip-track">
+      <span>DESIGNED BY ARCHITECT</span><i>✦</i><span>ECO-FRIENDLY PLA</span><i>✦</i><span>MADE IN KOREA</span><i>✦</i><span>FREE SHIPPING</span><i>✦</i><span>3D PRINTED, LAYER BY LAYER</span><i>✦</i>
+      <span>DESIGNED BY ARCHITECT</span><i>✦</i><span>ECO-FRIENDLY PLA</span><i>✦</i><span>MADE IN KOREA</span><i>✦</i><span>FREE SHIPPING</span><i>✦</i><span>3D PRINTED, LAYER BY LAYER</span><i>✦</i>
+    </div></div>
+
     <section id="shop">
       <div class="wrap">
         <div class="sec-head"><h2>Now Available</h2><span>3D Printed · PLA · Made in Korea</span></div>
         <div class="grid">
-          <a class="card" href="#palbong" data-color="ivory">
-            <div class="ph"><img src="img/palbong-ivory.jpg" alt="팔봉산 미니 티슈케이스 아이보리 화이트"></div>
-            <div class="chips"><i class="chip" style="background:#FAFAF6"></i></div>
-            <h3>PALBONGSAN Mini Tissue Case — Ivory White</h3>
-            <div class="price">29,000원</div>
-            <div class="badges"><span class="badge fill">BEST</span><span class="badge gift x">GIFT</span></div>
+          <a class="card reveal" href="#palbong" data-color="ivory">
+            <div class="ph"><img src="img/palbong-ivory.jpg" alt="팔봉산 미니 티슈케이스 아이보리 화이트"><img class="alt" src="img/desk.jpg" alt="" loading="lazy"></div>
+            <div class="cat">TISSUE CASE</div>
+            <h3>Palbongsan Mini — Ivory White</h3>
+            <div class="ko">팔봉산 미니 티슈케이스</div>
+            <div class="row"><div class="price">29,000원</div><div class="badges" style="margin:0"><span class="badge fill">BEST</span><span class="badge gift x">GIFT</span></div></div>
           </a>
-          <a class="card" href="#palbong" data-color="bone">
-            <div class="ph"><img src="img/palbong-bone.jpg" alt="팔봉산 미니 티슈케이스 본 화이트"></div>
-            <div class="chips"><i class="chip" style="background:#E9E8E4"></i></div>
-            <h3>PALBONGSAN Mini Tissue Case — Bone White</h3>
-            <div class="price">29,000원</div>
-            <div class="badges"><span class="badge">NEW</span><span class="badge gift x">GIFT</span></div>
+          <a class="card reveal" href="#palbong" data-color="bone">
+            <div class="ph"><img src="img/palbong-bone.jpg" alt="팔봉산 미니 티슈케이스 본 화이트"><img class="alt" src="img/shelf.jpg" alt="" loading="lazy"></div>
+            <div class="cat">TISSUE CASE</div>
+            <h3>Palbongsan Mini — Bone White</h3>
+            <div class="ko">팔봉산 미니 티슈케이스</div>
+            <div class="row"><div class="price">29,000원</div><div class="badges" style="margin:0"><span class="badge">NEW</span><span class="badge gift x">GIFT</span></div></div>
           </a>
-          <a class="card" href="#apartment">
-            <div class="ph"><img src="img/apt/apt-02.jpg" alt="101동 아파트 데스크 오거나이저"></div>
-            <div class="chips"><i class="chip" style="background:#9B9EA0"></i><i class="chip" style="background:#EDE8DC"></i><i class="chip" style="background:#3A3A3C"></i></div>
-            <h3>APARTMENT 101 Desk Organizer</h3>
-            <div class="price">39,000원</div>
-            <div class="badges"><span class="badge">NEW</span><span class="badge">MADE TO ORDER</span></div>
+          <a class="card reveal" href="#apartment">
+            <div class="ph"><img src="img/apt/apt-02.jpg" alt="101동 아파트 데스크 오거나이저"><img class="alt" src="img/apt/apt-07.jpg" alt="" loading="lazy"></div>
+            <div class="cat">DESK ORGANIZER</div>
+            <h3>Apartment 101</h3>
+            <div class="ko">101동 아파트 데스크 오거나이저</div>
+            <div class="row"><div class="price">39,000원</div><div class="chips"><i class="chip" style="background:#9B9EA0"></i><i class="chip" style="background:#EDE8DC"></i><i class="chip" style="background:#3A3A3C"></i></div></div>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" style="padding-top:0">
+      <div class="wrap feature-grid">
+        <a class="feature-img reveal" href="#apartment"><img src="img/apt/apt-06.jpg" alt="세 가지 컬러의 101동 데스크 오거나이저" loading="lazy"></a>
+        <div class="feature-text reveal">
+          <div class="eyebrow-s">ARCHITECTURE SERIES 03</div>
+          <h2>Apartment<br>101.</h2>
+          <p>우리가 자란 그 아파트를, 책상 위에 한 동 세웠습니다. 발코니 띠와 계단실, 옥상 물탱크까지. 옥상을 열면 펜꽂이 두 칸과 작은 트레이가 나와요.</p>
+          <ul class="opts"><li><i style="background:linear-gradient(#B15533 30%,#9B9EA0 30%)"></i>CONCRETE</li><li><i style="background:linear-gradient(#0078BF 30%,#EDE8DC 30%)"></i>MARINE</li><li><i style="background:linear-gradient(#F99963 30%,#3A3A3C 30%)"></i>NIGHT</li></ul>
+          <a class="btn" href="#apartment">101동 보러 가기</a>
         </div>
       </div>
     </section>
@@ -275,7 +338,7 @@
       <div class="wrap">
         <div class="sec-head"><h2>Lookbook</h2><span>공간 속 팔봉산</span></div>
         <div class="look">
-          <figure class="tall"><img src="img/desk.jpg" alt="수납장 위 조명 옆에 놓인 팔봉산 티슈케이스"></figure>
+          <figure class="tall reveal"><img src="img/desk.jpg" alt="수납장 위 조명 옆에 놓인 팔봉산 티슈케이스"></figure>
           <figure><img src="img/shelf.jpg" alt="선반 위 그릇과 화병 사이의 팔봉산 티슈케이스"></figure>
           <figure><img src="img/detail.jpg" alt="팔봉산 봉우리 디테일 클로즈업" style="aspect-ratio:3/2"></figure>
         </div>
@@ -308,17 +371,18 @@
           <p class="quote">"형태는 기능을 품고, 공간은 감각을 담는다."</p>
           <p>VRDL은 건축적 사고를 바탕으로 일상의 물건에도 구조적 아름다움이 깃들 수 있다고 믿습니다. 제품 하나하나를 조형적인 '작품'으로 바라보며, 환경을 해치지 않는 방식으로 제작합니다.</p>
           <p>디자인은 곧 태도이며, 소비는 곧 선택이라 생각합니다.</p>
+          <div class="stat"><div><b class="en">Rhino</b><span>직접 모델링</span></div><div><b class="en">PLA</b><span>식물성 생분해 소재</span></div><div><b class="en">≤10 days</b><span>주문 후 제작·발송</span></div></div>
         </div>
-        <img src="img/detail.jpg" alt="팔봉산 티슈케이스의 봉우리와 티슈">
+        <img class="reveal" src="img/apt/apt-07.jpg" alt="도면 위에 놓인 101동 데스크 오거나이저" loading="lazy">
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <div class="values">
-          <div class="value"><b>DESIGNED BY ARCHITECT</b><p>건축 설계를 하는 디자이너가 라이노로 직접 모델링하고 비례와 구조를 다듬습니다.</p></div>
-          <div class="value"><b>ECO-FRIENDLY PLA</b><p>옥수수 전분 기반의 생분해성 소재 PLA로, 필요한 만큼 3D프린터로 제작합니다.</p></div>
-          <div class="value"><b>MADE IN KOREA</b><p>국내에서 한 층씩 쌓아 올려 만들고, 하나하나 검수해 보내드립니다.</p></div>
+          <div class="value reveal"><b>DESIGNED BY ARCHITECT</b><p>건축 설계를 하는 디자이너가 라이노로 직접 모델링하고 비례와 구조를 다듬습니다.</p></div>
+          <div class="value reveal"><b>ECO-FRIENDLY PLA</b><p>옥수수 전분 기반의 생분해성 소재 PLA로, 필요한 만큼 3D프린터로 제작합니다.</p></div>
+          <div class="value reveal"><b>MADE IN KOREA</b><p>국내에서 한 층씩 쌓아 올려 만들고, 하나하나 검수해 보내드립니다.</p></div>
         </div>
       </div>
     </section>
@@ -506,23 +570,24 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo">VRDL<span class="star x" aria-hidden="true">✦</span></span>
-    <p class="x" style="margin:0 0 18px;color:#e9e3d6;font-size:14px">Merry Christmas &amp; Happy New Year — 따뜻한 연말 보내세요.</p>
-    <div class="row">
-      <span>VINYL RECORD DESIGN LAB</span>
-      <span>상호 오두막집 · 대표 하태환</span>
-      <span>사업자등록번호 492-13-01514</span>
-      <span>통신판매업신고 제2024-별내-1144호</span>
-      <span>경기도 구리시 갈매순환로166번길 45, 8층 S838호</span>
-      <span>고객센터 070-8064-0450</span>
-      <span>문의 네이버 스마트스토어 톡톡</span>
+    <div class="foot-grid">
+      <div>
+        <span class="logo">VRDL<span class="star x" aria-hidden="true">✦</span></span>
+        <p class="x" style="margin:0 0 18px;color:#e9e3d6;font-size:14px">Merry Christmas &amp; Happy New Year — 따뜻한 연말 보내세요.</p>
+        <div class="foot-info">
+          VINYL RECORD DESIGN LAB · 상호 오두막집 · 대표 하태환<br>
+          사업자등록번호 492-13-01514 · 통신판매업신고 제2024-별내-1144호<br>
+          경기도 구리시 갈매순환로166번길 45, 8층 S838호<br>
+          고객센터 070-8064-0450 · 문의 네이버 스마트스토어 톡톡
+        </div>
+      </div>
+      <div class="foot-links">
+        <a class="store-link" href="#" target="_blank" rel="noopener">Naver Smart Store ↗</a>
+        <a href="https://store.ohou.se/brands/98805" target="_blank" rel="noopener">오늘의집 ↗</a>
+        <a href="https://www.instagram.com/vinyl_record_design_lab/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
     </div>
-    <div class="row" style="margin-top:10px">
-      <a class="store-link" href="#" target="_blank" rel="noopener">Naver Smart Store ↗</a>
-      <a href="https://store.ohou.se/brands/98805" target="_blank" rel="noopener">오늘의집 ↗</a>
-      <a href="https://www.instagram.com/vinyl_record_design_lab/" target="_blank" rel="noopener">Instagram @vinyl_record_design_lab ↗</a>
-      <span>© VRDL. All rights reserved.</span>
-    </div>
+    <div class="foot-copy">© VRDL. All rights reserved.</div>
   </div>
 </footer>
 
@@ -614,6 +679,8 @@
     const o = drawer.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   window.addEventListener('hashchange', route);
   route();
 
